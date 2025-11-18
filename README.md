@@ -22,17 +22,22 @@ This system allows:
 - **JWT** - Authentication & authorization
 - **bcryptjs** - Password hashing
 - **Joi** - Request validation
+- **Socket.IO** - Real-time updates
+- **AWS S3 (LocalStack)** - Image storage
+- **express-fileupload** - File upload handling
 
 ### Frontend
 - **React** - UI library
 - **TypeScript** - Type-safe components
 - **React Router** - Client-side routing
 - **Axios** - HTTP client
+- **Socket.IO Client** - Real-time updates
 - **CSS3** - Modern styling with gradients
 
 ### DevOps
 - **Docker** + **Docker Compose** - Containerization
 - **Vite** - Fast build tool
+- **LocalStack** - AWS S3 emulation
 
 ---
 
@@ -46,7 +51,7 @@ This system allows:
 
 #### `users`
 - `id` (PK, auto-increment)
-- `first_name`, `last_name`, `username` (unique)
+- `first_name`, `last_name`, `username` (unique), `email` (unique)
 - `password` (hashed)
 - `role_id` (FK → roles)
 
@@ -73,7 +78,7 @@ This system allows:
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/EytanA1983/45782-1-project-3.git
 cd "Project 3"
 
 # Start all services
@@ -87,6 +92,7 @@ docker compose ps
 - Frontend: http://localhost:3013
 - Backend API: http://localhost:3021
 - Database: localhost:3310
+- LocalStack S3: localhost:4566
 
 **Default Test Credentials:**
 
@@ -131,19 +137,19 @@ npm run build    # Production build
 ## 📡 API Endpoints
 
 ### Authentication
-- `POST /auth/register` - Register new user
+- `POST /auth/register` - Register new user (requires unique email & username)
 - `POST /auth/login` - Login (returns JWT)
 
 ### Vacations (Protected)
 - `GET /vacations` - Get all vacations (with follow status)
 - `GET /vacations/:id` - Get vacation by ID
-- `POST /vacations` - Create vacation (Admin only)
-- `PUT /vacations/:id` - Update vacation (Admin only)
+- `POST /vacations` - Create vacation (Admin only, supports image upload)
+- `PUT /vacations/:id` - Update vacation (Admin only, supports image upload)
 - `DELETE /vacations/:id` - Delete vacation (Admin only)
 
 ### Followers (User only)
-- `POST /followers/:vacationId` - Follow vacation
-- `DELETE /followers/:vacationId` - Unfollow vacation
+- `POST /followers/:vacationId` - Follow vacation (triggers Socket.IO event)
+- `DELETE /followers/:vacationId` - Unfollow vacation (triggers Socket.IO event)
 
 ### Reports (Admin only)
 - `GET /reports` - Get vacations with follower counts
@@ -159,15 +165,21 @@ npm run build    # Production build
 ✅ Register & Login with JWT authentication  
 ✅ Browse all available vacations  
 ✅ Follow/Unfollow vacations of interest  
-✅ See follower counts for each vacation  
+✅ See follower counts for each vacation (real-time updates via Socket.IO)  
 ✅ Responsive card-based UI with modern design  
 
 ### Admin Features
 ✅ Full CRUD operations on vacations  
+✅ Image upload with preview  
+✅ AWS S3 (LocalStack) image storage  
 ✅ View detailed reports with statistics  
 ✅ Bar chart visualization of followers  
 ✅ Export data to CSV (Excel compatible)  
 ✅ Table view for vacation management  
+
+### Real-time Features
+✅ Socket.IO integration for live follower count updates  
+✅ When one user follows/unfollows, all connected users see the update instantly  
 
 ### Security
 ✅ Password hashing with bcrypt  
@@ -175,6 +187,7 @@ npm run build    # Production build
 ✅ Role-based authorization middleware  
 ✅ Request validation with Joi  
 ✅ Protected routes on frontend & backend  
+✅ Unique email and username validation  
 
 ---
 
@@ -191,7 +204,9 @@ Project 3/
 │   │   │   └── reports/       # Statistics & CSV
 │   │   ├── models/            # Sequelize models
 │   │   ├── routers/           # Express routes
-│   │   ├── middlewares/       # Auth, validation, errors
+│   │   ├── middlewares/       # Auth, validation, errors, upload
+│   │   ├── services/          # S3 service
+│   │   ├── socket/            # Socket.IO server
 │   │   ├── db/                # Database connection
 │   │   └── app.ts             # Express app
 │   ├── config/                # Environment configs
@@ -206,14 +221,16 @@ Project 3/
 │   │   │   ├── reports/       # Reports & charts
 │   │   │   └── layout/        # Header, Footer, Main
 │   │   ├── models/            # TypeScript interfaces
-│   │   ├── services/          # API calls (Axios)
+│   │   ├── services/          # API calls (Axios), Socket.IO
 │   │   └── utils/             # Auth helpers
 │   ├── package.json
 │   └── Dockerfile.compose
 ├── database/
-│   ├── vacations_system.sql  # Database schema + seed data
+│   ├── vacations_system.sql  # Database schema + seed data (12 vacations)
 │   └── Dockerfile
-└── docker-compose.yaml        # Orchestration
+├── localstack-init/
+│   └── init-s3.sh            # S3 bucket initialization script
+└── docker-compose.yaml        # Orchestration (4 services)
 ```
 
 ---
@@ -227,18 +244,20 @@ A Postman collection is available: `backend/vacations-system.postman_collection.
 ### Test Scenarios
 
 1. **Register a new user** → Login → Browse vacations → Follow a vacation
-2. **Login as admin** → Manage vacations (Add/Edit/Delete) → View reports → Download CSV
+2. **Login as admin** → Manage vacations (Add/Edit/Delete with images) → View reports → Download CSV
 3. **Test authorization** → Try accessing admin routes as regular user (should fail)
+4. **Test real-time updates** → Open 2 browser windows, follow/unfollow in one, see update in the other
 
 ---
 
 ## 🐳 Docker Services
 
-| Service  | Container Name      | Port  | Description           |
-|----------|---------------------|-------|-----------------------|
-| Database | vacations-db        | 3310  | MySQL 8               |
-| Backend  | vacations-backend   | 3021  | Node.js API           |
-| Frontend | vacations-frontend  | 3013  | React SPA (Nginx)     |
+| Service      | Container Name      | Port  | Description           |
+|--------------|---------------------|-------|-----------------------|
+| Database     | vacations-db        | 3310  | MySQL 8               |
+| Backend      | vacations-backend   | 3021  | Node.js API           |
+| Frontend     | vacations-frontend  | 3013  | React SPA (Nginx)     |
+| LocalStack   | vacations-localstack| 4566  | AWS S3 emulation      |
 
 ### Useful Docker Commands
 
@@ -275,6 +294,10 @@ docker compose down -v
 ✅ **Docker:** Full containerization with Compose  
 ✅ **Validation:** Joi validators on all inputs  
 ✅ **Modern UI:** Responsive design with gradients  
+✅ **Socket.IO:** Real-time follower count updates  
+✅ **AWS S3:** Image storage with LocalStack  
+✅ **Image Upload:** Preview before upload  
+✅ **Email Validation:** Unique email requirement  
 
 ---
 
@@ -285,6 +308,10 @@ docker compose down -v
 - Database uses `utf8mb4` charset for emoji support
 - CSV export uses double-quotes for Excel compatibility
 - Follow/Unfollow operations are instantaneous (no page reload)
+- Real-time updates via Socket.IO when users follow/unfollow
+- Images stored in LocalStack S3 bucket (non-persistent by default)
+- Image filenames use UUID for uniqueness
+- 12 vacation entries with real data in database
 
 ---
 
@@ -297,4 +324,3 @@ Created for Full-Stack Development Course Exam
 ## 📄 License
 
 This project is for educational purposes only.
-
