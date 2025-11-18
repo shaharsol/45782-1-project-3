@@ -1,0 +1,28 @@
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.Layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f0 100%);
+}
+
+.Layout header {
+    flex-shrink: 0;
+}
+
+.Layout main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.Layout footer {
+    flex-shrink: 0;
+}

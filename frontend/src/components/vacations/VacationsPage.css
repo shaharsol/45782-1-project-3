@@ -1,0 +1,205 @@
+.vacations-page {
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.vacations-page h2 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.loading, .error {
+    text-align: center;
+    padding: 60px;
+    font-size: 1.5em;
+    color: #666;
+}
+
+.error {
+    color: #c33;
+}
+
+.no-vacations {
+    text-align: center;
+    padding: 60px;
+    font-size: 1.3em;
+    color: #888;
+    background: #f9f9f9;
+    border-radius: 12px;
+}
+
+.vacations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.vacation-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.vacation-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.vacation-image {
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vacation-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    font-size: 5em;
+}
+
+.vacation-content {
+    padding: 20px;
+}
+
+.vacation-content h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.description {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    min-height: 60px;
+    font-family: 'Courier New', 'Courier', monospace;
+    font-size: 0.95em;
+    text-align: left;
+    word-spacing: normal;
+    letter-spacing: 0.3px;
+}
+
+.vacation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #555;
+}
+
+.detail .icon {
+    font-size: 1.2em;
+}
+
+.detail.price {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 0.95em;
+    font-family: 'Quicksand', 'Rounded Mplus 1c', sans-serif;
+}
+
+.detail.price .icon {
+    display: none;
+}
+
+.detail.followers {
+    color: #e63946;
+}
+
+.vacation-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.like-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    color: #666;
+}
+
+.like-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.like-btn .heart-icon {
+    font-size: 1.5em;
+    transition: transform 0.3s ease;
+}
+
+.like-btn:hover .heart-icon {
+    transform: scale(1.2);
+}
+
+.like-btn .like-count {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    min-width: 30px;
+}
+
+.like-btn .like-text {
+    font-size: 1em;
+}
+
+.like-btn.liked {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border-color: #ff6b6b;
+    animation: likeAnimation 0.5s ease;
+}
+
+.like-btn.liked .like-count {
+    color: white;
+}
+
+.like-btn.liked:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #c92a2a 100%);
+    box-shadow: 0 6px 25px rgba(238, 90, 111, 0.5);
+}
+
+@keyframes likeAnimation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+

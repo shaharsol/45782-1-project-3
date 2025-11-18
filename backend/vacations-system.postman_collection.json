@@ -1,0 +1,263 @@
+{
+	"info": {
+		"name": "Vacations Management System",
+		"description": "API endpoints for Vacations Management System with User/Admin roles",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"username\": \"johndoe\",\n  \"password\": \"1234\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/register",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["auth", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Vacations",
+			"item": [
+				{
+					"name": "Get All Vacations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/vacations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["vacations"]
+						}
+					}
+				},
+				{
+					"name": "Get Vacation by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/vacations/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["vacations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Vacation (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ADMIN_TOKEN_HERE"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"destination\": \"Maldives\",\n  \"description\": \"Tropical paradise with crystal clear waters and white sand beaches.\",\n  \"startDate\": \"2025-12-01\",\n  \"endDate\": \"2025-12-10\",\n  \"price\": 3500,\n  \"imageFileName\": \"maldives.jpg\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/vacations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["vacations"]
+						}
+					}
+				},
+				{
+					"name": "Update Vacation (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ADMIN_TOKEN_HERE"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 3200,\n  \"description\": \"Updated: Tropical paradise with amazing diving spots!\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/vacations/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["vacations", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Vacation (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ADMIN_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/vacations/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["vacations", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Followers",
+			"item": [
+				{
+					"name": "Follow Vacation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/followers/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["followers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Unfollow Vacation",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/followers/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["followers", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Get Vacations Report (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ADMIN_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/reports",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["reports"]
+						}
+					}
+				},
+				{
+					"name": "Download CSV Report (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer YOUR_ADMIN_TOKEN_HERE"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/reports/csv",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["reports", "csv"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
