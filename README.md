@@ -129,8 +129,19 @@ npm run build    # Production build
 ```
 
 **Environment Files:**
-- `.env` - Local development
-- `.env.compose` - Docker Compose
+
+Create `.env` or `.env.compose` file in `frontend/` directory:
+
+```bash
+# frontend/.env (for local development)
+VITE_REST_SERVER_URL=http://localhost:3021
+
+# frontend/.env.compose (for Docker Compose build)
+VITE_REST_SERVER_URL=http://localhost:3021
+```
+
+> **Important:** The `.env.compose` file is used during `npm run build:compose` for Docker builds.
+> Make sure to create this file before building the Docker image.
 
 ---
 
@@ -237,6 +248,49 @@ Project 3/
 
 ## 🧪 Testing
 
+### Automated Testing (Jest)
+
+The project includes comprehensive automated tests:
+
+#### Unit Tests
+- ✅ `hasPassword` function tests
+- ✅ `verifyToken` middleware tests (mocked)
+- ✅ `verifyAdmin` middleware tests (mocked)
+
+#### Integration Tests
+- ✅ Auth routes (register, login, protected routes)
+- ✅ Vacation CRUD operations
+- ✅ Follow/Unfollow functionality
+- ✅ All 422 validation errors
+- ✅ All 401 authentication errors
+- ✅ Happy path 200/201/204 responses
+
+#### Test Database
+- Separate test database: `vacations_system_test` (port 3307)
+- Automatically reset before each test run
+
+#### Running Tests
+
+```bash
+cd backend
+
+# Install dependencies (if not already done)
+npm install
+
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+```
+
+**Prerequisites:**
+- Test database container must be running: `docker compose up -d database-test`
+- See `backend/TESTING.md` for detailed documentation
+
 ### Manual Testing with Postman
 
 A Postman collection is available: `backend/vacations-system.postman_collection.json`
@@ -255,6 +309,7 @@ A Postman collection is available: `backend/vacations-system.postman_collection.
 | Service      | Container Name      | Port  | Description           |
 |--------------|---------------------|-------|-----------------------|
 | Database     | vacations-db        | 3310  | MySQL 8               |
+| Database-Test| vacations-db-test  | 3307  | MySQL 8 (for tests)   |
 | Backend      | vacations-backend   | 3021  | Node.js API           |
 | Frontend     | vacations-frontend  | 3013  | React SPA (Nginx)     |
 | LocalStack   | vacations-localstack| 4566  | AWS S3 emulation      |
@@ -297,6 +352,7 @@ docker compose down -v
 ✅ **Socket.IO:** Real-time follower count updates  
 ✅ **AWS S3:** Image storage with LocalStack  
 ✅ **Image Upload:** Preview before upload  
+✅ **Testing:** Jest unit & integration tests with separate test database  
 ✅ **Email Validation:** Unique email requirement  
 
 ---

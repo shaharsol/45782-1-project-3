@@ -1,7 +1,7 @@
 import { NextFunction, Response } from "express";
 import Vacation from "../../models/Vacation";
-import Follower from "../../models/Follower";
 import { AuthRequest } from "../../middlewares/auth";
+import { enrichVacationsWithFollowers } from "../../utils/reports";
 
 export async function getVacationsReport(
     req: AuthRequest, 
@@ -13,17 +13,7 @@ export async function getVacationsReport(
             order: [['destination', 'ASC']]
         });
 
-        const followers = await Follower.findAll();
-
-        const enrichedVacations = vacations.map((vacation: any) => {
-            const vacationFollowers = followers.filter(f => f.vacationId === vacation.id);
-            
-            return {
-                ...vacation.toJSON(),
-                followersCount: vacationFollowers.length
-            };
-        });
-
+        const enrichedVacations = await enrichVacationsWithFollowers(vacations);
         res.json(enrichedVacations);
     } catch (e) {
         next(e);
@@ -40,16 +30,7 @@ export async function downloadCSV(
             order: [['destination', 'ASC']]
         });
 
-        const followers = await Follower.findAll();
-
-        const enrichedVacations = vacations.map((vacation: any) => {
-            const vacationFollowers = followers.filter(f => f.vacationId === vacation.id);
-            
-            return {
-                ...vacation.toJSON(),
-                followersCount: vacationFollowers.length
-            };
-        });
+        const enrichedVacations = await enrichVacationsWithFollowers(vacations);
 
         const csvHeader = 'Destination,Description,Start Date,End Date,Price,Followers Count\n';
         const csvRows = enrichedVacations.map((v: any) => {

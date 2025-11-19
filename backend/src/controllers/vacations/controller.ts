@@ -2,7 +2,7 @@ import { NextFunction, Response } from "express";
 import Vacation from "../../models/Vacation";
 import Follower from "../../models/Follower";
 import { AuthRequest } from "../../middlewares/auth";
-import { deleteImageFromS3 } from "../../services/s3";
+import { findVacationOrFail, safeDeleteImage } from "../../utils/vacation";
 
 export async function getAllVacations(
     req: AuthRequest, 
@@ -51,12 +51,7 @@ export async function getVacationById(
     next: NextFunction
 ) {
     try {
-        const vacation = await Vacation.findByPk(req.params.id);
-
-        if (!vacation) {
-            return res.status(404).json({ message: 'Vacation not found' });
-        }
-
+        const vacation = await findVacationOrFail(req.params.id);
         res.json(vacation);
     } catch (e) {
         next(e);
@@ -87,22 +82,11 @@ export async function updateVacation(
     next: NextFunction
 ) {
     try {
-        const vacation = await Vacation.findByPk(req.params.id);
-
-        if (!vacation) {
-            return res.status(404).json({ message: 'Vacation not found' });
-        }
+        const vacation = await findVacationOrFail(req.params.id);
 
         // Handle image upload if new file exists
         if (req.imageFileName) {
-            // Delete old image if exists
-            if (vacation.imageFileName) {
-                try {
-                    await deleteImageFromS3(vacation.imageFileName);
-                } catch (err) {
-                    // Silently ignore deletion errors
-                }
-            }
+            await safeDeleteImage(vacation.imageFileName);
         }
 
         const vacationData = {
@@ -123,21 +107,8 @@ export async function deleteVacation(
     next: NextFunction
 ) {
     try {
-        const vacation = await Vacation.findByPk(req.params.id);
-
-        if (!vacation) {
-            return res.status(404).json({ message: 'Vacation not found' });
-        }
-
-        // Delete image from S3 if exists
-        if (vacation.imageFileName) {
-            try {
-                await deleteImageFromS3(vacation.imageFileName);
-            } catch (err) {
-                // Silently ignore deletion errors
-            }
-        }
-
+        const vacation = await findVacationOrFail(req.params.id);
+        await safeDeleteImage(vacation.imageFileName);
         await vacation.destroy();
         res.status(204).send();
     } catch (e) {

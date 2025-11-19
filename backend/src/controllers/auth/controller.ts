@@ -3,8 +3,8 @@ import User from "../../models/User";
 import Role from "../../models/Role";
 import RoleEnum from "../../models/RoleEnum";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import config from "config";
+import { generateToken } from "../../utils/jwt";
+import { formatUserResponse } from "../../utils/user";
 
 export async function register(
     req: Request, 
@@ -37,24 +37,14 @@ export async function register(
 
         await newUser.reload({ include: [Role] });
 
-        const token = jwt.sign(
-            { 
-                id: newUser.id, 
-                username: newUser.username, 
-                roleId: newUser.roleId 
-            },
-            config.get('app.jwtSecret'),
-            { expiresIn: '3h' }
-        );
+        const token = generateToken({
+            id: newUser.id,
+            username: newUser.username,
+            roleId: newUser.roleId
+        });
 
         res.status(201).json({
-            user: {
-                id: newUser.id,
-                firstName: newUser.firstName,
-                lastName: newUser.lastName,
-                username: newUser.username,
-                roleId: newUser.roleId
-            },
+            user: formatUserResponse(newUser),
             token
         });
     } catch (e) {
@@ -85,24 +75,14 @@ export async function login(
             return res.status(401).json({ message: 'Invalid username or password' });
         }
 
-        const token = jwt.sign(
-            { 
-                id: user.id, 
-                username: user.username, 
-                roleId: user.roleId 
-            },
-            config.get('app.jwtSecret'),
-            { expiresIn: '3h' }
-        );
+        const token = generateToken({
+            id: user.id,
+            username: user.username,
+            roleId: user.roleId
+        });
 
         res.json({
-            user: {
-                id: user.id,
-                firstName: user.firstName,
-                lastName: user.lastName,
-                username: user.username,
-                roleId: user.roleId
-            },
+            user: formatUserResponse(user),
             token
         });
     } catch (e) {
