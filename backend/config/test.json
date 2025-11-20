@@ -1,0 +1,23 @@
+{
+    "app": {
+        "port": 3001,
+        "name": "Vacations Management System - Test",
+        "secret": "TestSecret",
+        "jwtSecret": "TestJwtSecretKey2025VacationsSystem"
+    },
+    "db": {
+        "host": "localhost",
+        "port": 3307,
+        "username": "root",
+        "password": "",
+        "database": "vacations_system_test"
+    },
+    "aws": {
+        "region": "us-east-1",
+        "endpoint": "http://localhost:4566",
+        "accessKeyId": "test",
+        "secretAccessKey": "test",
+        "bucketName": "vacation-images-test"
+    }
+}
+

@@ -1,0 +1,65 @@
+services:
+  database:
+    container_name: vacations-db
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=1
+      - MYSQL_DATABASE=vacations_system
+      - MYSQL_TCP_PORT=3306
+    ports:
+      - "3310:3306"
+    build: ./database
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  database-test:
+    container_name: vacations-db-test
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=1
+      - MYSQL_DATABASE=vacations_system_test
+      - MYSQL_TCP_PORT=3306
+    ports:
+      - "3307:3306"
+    build: ./database
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+  
+  backend:
+    container_name: vacations-backend
+    environment:
+      - NODE_ENV=compose
+    ports:
+      - "3021:3000"
+    build: ./backend
+    depends_on:
+      database:
+        condition: service_healthy
+      localstack:
+        condition: service_started
+        
+  frontend:
+    container_name: vacations-frontend
+    ports: 
+      - 3013:80
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.compose
+
+  localstack:
+    container_name: vacations-localstack
+    image: localstack/localstack:3.7
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=0
+      - PERSISTENCE=0
+    volumes:
+      - "./localstack-init:/etc/localstack/init/ready.d"
