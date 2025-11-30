@@ -1,0 +1,138 @@
+.like-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px) saturate(200%);
+    -webkit-backdrop-filter: blur(16px) saturate(200%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 4px 16px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.like-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+}
+
+.like-button.not-liked {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(243, 244, 246, 0.25) 100%);
+    color: #6b7280;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.like-button.not-liked:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(243, 244, 246, 0.35) 100%);
+    box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6) inset, 0 6px 20px rgba(0, 0, 0, 0.15), 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.like-button.liked {
+    background: linear-gradient(135deg, rgba(254, 44, 85, 0.85) 0%, rgba(239, 35, 60, 0.8) 50%, rgba(220, 20, 60, 0.75) 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 82, 82, 0.7);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.like-button.liked:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: linear-gradient(135deg, rgba(254, 44, 85, 0.95) 0%, rgba(239, 35, 60, 0.9) 50%, rgba(220, 20, 60, 0.85) 100%);
+    box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 32px rgba(254, 44, 85, 0.6), 0 4px 16px rgba(239, 35, 60, 0.5), 0 0 28px rgba(255, 82, 82, 0.4);
+    border-color: rgba(255, 82, 82, 0.9);
+}
+
+.like-button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.like-button .heart-icon {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.like-button.not-liked .heart-icon {
+    color: #9ca3af;
+}
+
+.like-button.liked .heart-icon {
+    color: #ffffff;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.like-button .counter-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    z-index: 1;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.like-button:hover .heart-icon {
+    animation: heartBeat 1.4s ease-in-out infinite !important;
+}
+
+.like-button .heart-icon,
+.like-button .heart-icon *,
+.like-button svg,
+.like-button svg *,
+.like-button svg > *,
+.like-button .heart-icon svg {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    filter: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    opacity: 0.999 !important;
+}
+
+/* --- MICRO GLOW BEHIND THE HEART WHEN LIKED --- */
+.like-button.liked {
+    position: relative;
+}
+
+.like-button.liked::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle,
+        rgba(255, 80, 100, 0.45) 0%,
+        rgba(255, 60, 80, 0.18) 45%,
+        transparent 80%
+    );
+    z-index: 0;
+    filter: blur(12px);
+    pointer-events: none;
+}

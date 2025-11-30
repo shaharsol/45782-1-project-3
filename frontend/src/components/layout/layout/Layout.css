@@ -1,0 +1,36 @@
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+/* Main layout container */
+.Layout {
+    display: grid;
+    grid-template-rows: auto 1fr; /* header - rest of page */
+    height: 100%;
+    background-color: #f5f7fa;
+}
+
+/* Header always on top - takes full width */
+.Layout header {
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main takes the rest */
+.Layout main {
+    grid-row: 2;
+    overflow-y: auto;
+    padding: 0;
+    width: 100%;
+}
+
+/* Remove debugging dashed borders */
+.Layout > * {
+    border: 1px dashed lightblue; /* temporary debug border */
+}

@@ -1,0 +1,334 @@
+.New {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f8f9fa;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background shimmer */
+.New::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.New form {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  padding: 45px 40px;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  animation: slideUpForm 0.6s ease-out;
+}
+
+@keyframes slideUpForm {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.New .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.New h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #2d3748;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.New label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+.New input,
+.New textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(79, 172, 254, 0.3);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #2d3748;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.New input::placeholder,
+.New textarea::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.New input:focus,
+.New textarea:focus {
+  border-color: #4facfe;
+  outline: none;
+  background: #ffffff;
+  box-shadow: 
+    0 0 0 4px rgba(79, 172, 254, 0.15),
+    0 4px 12px rgba(79, 172, 254, 0.2);
+  transform: translateY(-2px);
+}
+
+.New textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.New .file-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: 0.3px;
+}
+
+.New .file-preview {
+  width: 100%;
+  height: 180px;
+  border: 2px dashed rgba(79, 172, 254, 0.4);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.New .file-preview:hover {
+  border-color: #4facfe;
+  background-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.2);
+}
+
+.New .file-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Form validation errors */
+.formError {
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: -12px;
+  margin-bottom: 4px;
+}
+
+/* Add button - matching gradient theme */
+.add-btn {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  padding: 15px 24px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.add-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.add-btn:hover::before {
+  left: 100%;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+}
+
+.add-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Cancel button - subtle glassmorphism */
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.6);
+  color: #2d3748;
+  padding: 15px 24px;
+  border-radius: 12px;
+  border: 2px solid rgba(79, 172, 254, 0.3);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #4facfe;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.2);
+}
+
+.cancel-btn:active {
+  transform: translateY(0);
+}
+
+/* IMAGE UPLOAD CONTAINER */
+.image-upload {
+  width: 100%;
+  height: 200px;
+  border: 2px dashed rgba(79, 172, 254, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.image-upload:hover {
+  border-color: #4facfe;
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.2);
+}
+
+/* STATE: no preview */
+.upload-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload-box span {
+  text-transform: capitalize;
+}
+
+.upload-box::before {
+  content: '📷';
+  font-size: 3rem;
+  opacity: 0.6;
+}
+
+/* STATE: preview image exists */
+.upload-preview {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 10px;
+  position: relative;
+}
+
+.upload-preview::after {
+  content: 'Click to change image';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.upload-preview:hover::after {
+  opacity: 1;
+}
+
+.upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.upload-preview:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .New {
+    padding: 20px 15px;
+  }
+  
+  .New form {
+    padding: 30px 25px;
+  }
+  
+  .New h1 {
+    font-size: 1.6rem;
+  }
+}
