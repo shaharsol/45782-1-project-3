@@ -1,0 +1,9 @@
+{
+    "app": {
+        "secret": "bts",
+        "jwtSecret": "JWT_SECRET"
+    },
+    "db": {
+        "host": "DB_HOST"
+    }
+}

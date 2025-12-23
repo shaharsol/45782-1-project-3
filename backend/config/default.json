@@ -1,0 +1,27 @@
+{
+    "app": {
+        "port": 3000,
+        "name": "book-king dev",
+        "secret": "bts",
+        "jwtSecret": "JwtSecret"
+    },
+    "db": {
+        "host": "localhost",
+        "port": 3306,
+        "username": "root",
+        "password": "",
+        "database": "book_king"
+    },
+     "s3": {
+        "bucket": "images.weezer.com",
+        "connection": {
+            "endpoint": "http://localhost:4566",
+            "region": "us-east-1",
+            "credentials": {
+                "accessKeyId": "test",
+                "secretAccessKey": "test"
+            },
+            "forcePathStyle": true
+        }
+    }
+}
